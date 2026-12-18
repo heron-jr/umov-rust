@@ -1,7 +1,8 @@
 //! Vínculos (agente × atividade, tarefa × item, roteiro × local…).
 //!
-//! Leitura + upsert em lote atômico. `delete` e `delete_by_pair` só existem nos vínculos em
-//! que a API os documenta — garantido pelo compilador através dos traits abaixo.
+//! Leitura + upsert em lote atômico (e, em `sectionSubGroup`, criação/atualização avulsas).
+//! `delete` e `delete_by_pair` só existem nos vínculos em que a API os documenta — garantido
+//! pelo compilador através dos traits abaixo.
 
 use std::marker::PhantomData;
 
@@ -9,10 +10,12 @@ use futures_util::stream::BoxStream;
 use serde::Serialize;
 
 use super::ReadOnly;
+use crate::v1::envelope::parse_write_response;
 use crate::v1::envelope::{ListPage, ListStub};
 use crate::v1::resource::{BatchSpec, Document, upsert_batch};
 use crate::v1::types::*;
-use crate::{EntityRef, Result};
+use crate::v1::xml::serialize_entity;
+use crate::{EntityRef, Error, Result};
 
 /// Vínculo da v1, tipado pelo payload de criação `C`.
 #[derive(Debug)]
@@ -148,6 +151,36 @@ impl LinkResource<ScheduleItemCreate> {
 }
 
 impl LinkResource<SectionSubGroupCreate> {
+    /// Cria um vínculo avulso (`POST sectionSubGroup.xml`) e devolve o id interno.
+    ///
+    /// # Errors
+    ///
+    /// Os [erros comuns](crate::Error#erros-comuns) das chamadas à API v1.
+    pub async fn create(&self, payload: &SectionSubGroupCreate) -> Result<i64> {
+        let xml = serialize_entity(&self.read.root, payload)?;
+        let res = parse_write_response(&self.read.transport.post("sectionSubGroup.xml", &xml).await?)?;
+        res.id.ok_or_else(|| Error::UnexpectedResponse("create de sectionSubGroup respondeu sem <resourceId>".into()))
+    }
+
+    /// Atualiza o vínculo endereçado pelo par (ids internos ou altIds — entram crus, sem o
+    /// prefixo `alternativeIdentifier/`, como no [`delete_by_pair`](Self::delete_by_pair)).
+    ///
+    /// # Errors
+    ///
+    /// Os [erros comuns](crate::Error#erros-comuns) das chamadas à API v1.
+    pub async fn update_by_pair(
+        &self,
+        sub_group: impl Into<EntityRef>,
+        section: impl Into<EntityRef>,
+        payload: &SectionSubGroupUpdate,
+    ) -> Result<()> {
+        let (g, s) = (sub_group.into(), section.into());
+        let xml = serialize_entity(&self.read.root, payload)?;
+        let path = format!("sectionSubGroup/{}/{}.xml", g.encoded_value(), s.encoded_value());
+        parse_write_response(&self.read.transport.post(&path, &xml).await?)?;
+        Ok(())
+    }
+
     /// DELETE pelo par (ids internos ou altIds — entram crus, sem o prefixo `alternativeIdentifier/`).
     /// É a única forma de apagar este vínculo.
     ///

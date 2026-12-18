@@ -1,9 +1,11 @@
 //! Custom fields de um registro (`/{entidade}/{ref}/customField`).
 
+use serde_json::json;
+
 use super::EntityCustomFields;
-use crate::Result;
-use crate::v1::types::CustomFieldValues;
+use crate::v1::types::{CustomFieldValue, CustomFieldValues};
 use crate::v1::xml::serialize_entity;
+use crate::{EntityRef, Result};
 
 /// Entidades documentadas como portadoras de custom fields. `Other` cobre as que a doc
 /// (incompleta) não lista — valide contra o seu ambiente.
@@ -35,7 +37,8 @@ impl CustomFieldOwner {
 }
 
 impl EntityCustomFields {
-    /// Grava valores de custom fields do registro.
+    /// Grava vários valores de custom fields do registro de uma vez
+    /// (`POST batch/{entidade}/{ref}/customFields.xml`; o registro pode ir por id ou altId).
     ///
     /// ATENÇÃO: em campos multivalorados a API SUBSTITUI todos os valores existentes.
     ///
@@ -44,7 +47,28 @@ impl EntityCustomFields {
     /// Os [erros comuns](crate::Error#erros-comuns) das chamadas à API v1.
     pub async fn set_values(&self, values: &CustomFieldValues) -> Result<()> {
         let xml = serialize_entity("customFields", values)?;
-        self.transport.post(&format!("{}.xml", self.path), &xml).await?;
+        // `path` é `{entidade}/{ref}/customField`; o batch troca o sufixo por `customFields`.
+        let owner = self.path.strip_suffix("/customField").unwrap_or(&self.path);
+        self.transport.post(&format!("batch/{owner}/customFields.xml"), &xml).await?;
+        Ok(())
+    }
+
+    /// Grava o valor de UM custom field, endereçado por id interno (`set_value(12, …)`) ou
+    /// alternativeIdentifier do campo (`set_value("regiao", …)`). Corpo enviado:
+    /// `<customField><value>…</value></customField>` (multivalorado vira `a|b|c`).
+    ///
+    /// ATENÇÃO: em campos multivalorados a API SUBSTITUI todos os valores existentes.
+    ///
+    /// # Errors
+    ///
+    /// Os [erros comuns](crate::Error#erros-comuns) das chamadas à API v1.
+    pub async fn set_value(&self, field: impl Into<EntityRef>, value: impl Into<CustomFieldValue>) -> Result<()> {
+        let text = match value.into() {
+            CustomFieldValue::Single(v) => v,
+            CustomFieldValue::Multi(values) => values.join("|"),
+        };
+        let xml = serialize_entity("customField", &json!({ "value": text }))?;
+        self.transport.post(&self.item_path(&field.into()), &xml).await?;
         Ok(())
     }
 }

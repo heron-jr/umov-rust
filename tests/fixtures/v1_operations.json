@@ -1,0 +1,882 @@
+[
+ {
+  "method": "GET",
+  "path": "activity.xml",
+  "doc": "https://umovme.octacx.com/a/activity-atividade/"
+ },
+ {
+  "method": "GET",
+  "path": "activity/alternativeIdentifier/{}.xml",
+  "doc": "https://umovme.octacx.com/a/activity-atividade/"
+ },
+ {
+  "method": "GET",
+  "path": "activity/{}.xml",
+  "doc": "https://umovme.octacx.com/a/activity-atividade/"
+ },
+ {
+  "method": "GET",
+  "path": "activityHistory.xml",
+  "doc": "https://umovme.octacx.com/a/dados-coletados-no-mobile-activityhistory-histórico-de-execução-de-atividades/"
+ },
+ {
+  "method": "GET",
+  "path": "activityHistory/{}.xml",
+  "doc": "https://umovme.octacx.com/a/dados-coletados-no-mobile-activityhistory-histórico-de-execução-de-atividades/"
+ },
+ {
+  "method": "POST",
+  "path": "activityHistory/{}.xml",
+  "doc": "https://umovme.octacx.com/a/dados-coletados-no-mobile-activityhistory-histórico-de-execução-de-atividades/"
+ },
+ {
+  "method": "GET",
+  "path": "activityHistoryHierarchical/{}.xml",
+  "doc": "https://umovme.octacx.com/a/dados-coletados-no-mobile-activityhistory-histórico-de-execução-de-atividades/"
+ },
+ {
+  "method": "GET",
+  "path": "activityHistoryItem/{}.xml",
+  "doc": "https://umovme.octacx.com/a/dados-coletados-no-mobile-activityhistory-histórico-de-execução-de-atividades/"
+ },
+ {
+  "method": "GET",
+  "path": "aditionalInfoItem.xml",
+  "doc": "https://umovme.octacx.com/a/itens-e-relacionados-aditionalinfoitem-itens-em-destaque/"
+ },
+ {
+  "method": "POST",
+  "path": "aditionalInfoItem.xml",
+  "doc": "https://umovme.octacx.com/a/itens-e-relacionados-aditionalinfoitem-itens-em-destaque/"
+ },
+ {
+  "method": "GET",
+  "path": "aditionalInfoItem/{}.xml",
+  "doc": "https://umovme.octacx.com/a/itens-e-relacionados-aditionalinfoitem-itens-em-destaque/"
+ },
+ {
+  "method": "POST",
+  "path": "aditionalInfoItem/{}.xml",
+  "doc": "https://umovme.octacx.com/a/itens-e-relacionados-aditionalinfoitem-itens-em-destaque/"
+ },
+ {
+  "method": "GET",
+  "path": "agent.xml",
+  "doc": "https://umovme.octacx.com/a/pessoas-e-relacionados-agent-agente/"
+ },
+ {
+  "method": "POST",
+  "path": "agent.xml",
+  "doc": "https://umovme.octacx.com/a/pessoas-e-relacionados-agent-agente/"
+ },
+ {
+  "method": "GET",
+  "path": "agent/alternativeIdentifier/{}.xml",
+  "doc": "https://umovme.octacx.com/a/pessoas-e-relacionados-agent-agente/"
+ },
+ {
+  "method": "POST",
+  "path": "agent/alternativeIdentifier/{}.xml",
+  "doc": "https://umovme.octacx.com/a/pessoas-e-relacionados-agent-agente/"
+ },
+ {
+  "method": "GET",
+  "path": "agent/{}.xml",
+  "doc": "https://umovme.octacx.com/a/pessoas-e-relacionados-agent-agente/"
+ },
+ {
+  "method": "POST",
+  "path": "agent/{}.xml",
+  "doc": "https://umovme.octacx.com/a/pessoas-e-relacionados-agent-agente/"
+ },
+ {
+  "method": "GET",
+  "path": "agentActivity.xml",
+  "doc": "https://umovme.octacx.com/a/agent-activity-atividades-dos-agentes/"
+ },
+ {
+  "method": "GET",
+  "path": "agentType.xml",
+  "doc": "https://umovme.octacx.com/a/agenttype-tipo-de-agente/"
+ },
+ {
+  "method": "POST",
+  "path": "agentType.xml",
+  "doc": "https://umovme.octacx.com/a/agenttype-tipo-de-agente/"
+ },
+ {
+  "method": "GET",
+  "path": "agentType/alternativeIdentifier/{}.xml",
+  "doc": "https://umovme.octacx.com/a/agenttype-tipo-de-agente/"
+ },
+ {
+  "method": "GET",
+  "path": "agentType/{}.xml",
+  "doc": "https://umovme.octacx.com/a/agenttype-tipo-de-agente/"
+ },
+ {
+  "method": "POST",
+  "path": "agentType/{}.xml",
+  "doc": "https://umovme.octacx.com/a/agenttype-tipo-de-agente/"
+ },
+ {
+  "method": "GET",
+  "path": "auditing.xml",
+  "doc": "https://umovme.octacx.com/a/auditing-auditoria/"
+ },
+ {
+  "method": "GET",
+  "path": "auditing/{}.xml",
+  "doc": "https://umovme.octacx.com/a/auditing-auditoria/"
+ },
+ {
+  "method": "GET",
+  "path": "auditingHierarchical/{}.xml",
+  "doc": "https://umovme.octacx.com/a/auditing-auditoria/"
+ },
+ {
+  "method": "GET",
+  "path": "auditingValue.xml",
+  "doc": "https://umovme.octacx.com/a/auditing-auditoria/"
+ },
+ {
+  "method": "GET",
+  "path": "auditingValue/{}.xml",
+  "doc": "https://umovme.octacx.com/a/auditing-auditoria/"
+ },
+ {
+  "method": "POST",
+  "path": "batch/agentActivities.xml",
+  "doc": "https://umovme.octacx.com/a/agent-activity-atividades-dos-agentes/"
+ },
+ {
+  "method": "POST",
+  "path": "batch/customEntity/alternativeIdentifier/{}/customEntityEntries.xml",
+  "doc": "https://umovme.octacx.com/a/cadastros-e-campos-customizáveis-custom-entity-cadastro-customizável/"
+ },
+ {
+  "method": "POST",
+  "path": "batch/items.xml",
+  "doc": "https://umovme.octacx.com/a/itens-e-relacionados-item-item/"
+ },
+ {
+  "method": "POST",
+  "path": "batch/itineraryActivities.xml",
+  "doc": "https://umovme.octacx.com/a/itinerary-activity-atividades-das-rotas/"
+ },
+ {
+  "method": "POST",
+  "path": "batch/itineraryAgents.xml",
+  "doc": "https://umovme.octacx.com/a/rotas-e-relacionados-itinerary-agent-agentes-das-rotas/"
+ },
+ {
+  "method": "POST",
+  "path": "batch/itineraryServiceLocals.xml",
+  "doc": "https://umovme.octacx.com/a/rotas-e-relacionados-itinerary-servicelocal-locais-das-rotas/"
+ },
+ {
+  "method": "POST",
+  "path": "batch/scheduleItems.xml",
+  "doc": "https://umovme.octacx.com/a/tarefas-e-relacionados-schedule-item-itens-das-tarefas/"
+ },
+ {
+  "method": "POST",
+  "path": "batch/schedules.xml",
+  "doc": "https://umovme.octacx.com/a/tarefas-e-relacionados-schedule-tarefas/"
+ },
+ {
+  "method": "POST",
+  "path": "batch/sectionSubGroups.xml",
+  "doc": "https://umovme.octacx.com/a/atividades-e-relacionados-section-subgroup-subgrupo-da-seção/"
+ },
+ {
+  "method": "POST",
+  "path": "batch/serviceLocalActivities.xml",
+  "doc": "https://umovme.octacx.com/a/servicelocal-activity-atividades-dos-locais/"
+ },
+ {
+  "method": "POST",
+  "path": "batch/serviceLocals.xml",
+  "doc": "https://umovme.octacx.com/a/locais-e-relacionados-servicelocal-local-de-atendimento/"
+ },
+ {
+  "method": "POST",
+  "path": "batch/{}/alternativeIdentifier/{}/customFields.xml",
+  "doc": "https://umovme.octacx.com/a/custom-field-custom-field-value-campo-customizável-valor-campo-customizável/"
+ },
+ {
+  "method": "POST",
+  "path": "batch/{}/{}/customFields.xml",
+  "doc": "https://umovme.octacx.com/a/custom-field-custom-field-value-campo-customizável-valor-campo-customizável/"
+ },
+ {
+  "method": "GET",
+  "path": "customEntity.xml",
+  "doc": "https://umovme.octacx.com/a/cadastros-e-campos-customizáveis-custom-entity-cadastro-customizável/"
+ },
+ {
+  "method": "POST",
+  "path": "customEntity/alternativeIdentifier/{}/customEntityEntry.xml",
+  "doc": "https://umovme.octacx.com/a/cadastros-e-campos-customizáveis-custom-entity-cadastro-customizável/"
+ },
+ {
+  "method": "GET",
+  "path": "customEntity/alternativeIdentifier/{}/customEntityEntry/alternativeIdentifier/{}.xml",
+  "doc": "https://umovme.octacx.com/a/cadastros-e-campos-customizáveis-custom-entity-cadastro-customizável/"
+ },
+ {
+  "method": "GET",
+  "path": "customEntity/{}.xml",
+  "doc": "https://umovme.octacx.com/a/cadastros-e-campos-customizáveis-custom-entity-cadastro-customizável/"
+ },
+ {
+  "method": "GET",
+  "path": "customEntity/{}/customEntityEntry.xml",
+  "doc": "https://umovme.octacx.com/a/cadastros-e-campos-customizáveis-custom-entity-cadastro-customizável/"
+ },
+ {
+  "method": "POST",
+  "path": "customEntity/{}/customEntityEntry.xml",
+  "doc": "https://umovme.octacx.com/a/cadastros-e-campos-customizáveis-custom-entity-cadastro-customizável/"
+ },
+ {
+  "method": "POST",
+  "path": "customEntity/{}/customEntityEntry/alternativeIdentifier/{}.xml",
+  "doc": "https://umovme.octacx.com/a/cadastros-e-campos-customizáveis-custom-entity-cadastro-customizável/"
+ },
+ {
+  "method": "GET",
+  "path": "customEntity/{}/customEntityEntry/{}.xml",
+  "doc": "https://umovme.octacx.com/a/cadastros-e-campos-customizáveis-custom-entity-cadastro-customizável/"
+ },
+ {
+  "method": "POST",
+  "path": "customEntity/{}/customEntityEntry/{}.xml",
+  "doc": "https://umovme.octacx.com/a/cadastros-e-campos-customizáveis-custom-entity-cadastro-customizável/"
+ },
+ {
+  "method": "GET",
+  "path": "exportLayout.xml",
+  "doc": "https://umovme.octacx.com/a/importação-e-exportação-de-arquivos-exportlayout-modelo-de-exportação/"
+ },
+ {
+  "method": "GET",
+  "path": "exportLayout/{}.xml",
+  "doc": "https://umovme.octacx.com/a/importação-e-exportação-de-arquivos-exportlayout-modelo-de-exportação/"
+ },
+ {
+  "method": "GET",
+  "path": "geoCoordinate.xml",
+  "doc": "https://umovme.octacx.com/a/geocoordinate-geocoordenadas/"
+ },
+ {
+  "method": "GET",
+  "path": "geoCoordinate/{}.xml",
+  "doc": "https://umovme.octacx.com/a/geocoordinate-geocoordenadas/"
+ },
+ {
+  "method": "GET",
+  "path": "group.xml",
+  "doc": "https://umovme.octacx.com/a/itens-e-relacionados-group-grupo/"
+ },
+ {
+  "method": "POST",
+  "path": "group.xml",
+  "doc": "https://umovme.octacx.com/a/itens-e-relacionados-group-grupo/"
+ },
+ {
+  "method": "GET",
+  "path": "group/alternativeIdentifier/{}.xml",
+  "doc": "https://umovme.octacx.com/a/itens-e-relacionados-group-grupo/"
+ },
+ {
+  "method": "GET",
+  "path": "group/{}.xml",
+  "doc": "https://umovme.octacx.com/a/itens-e-relacionados-group-grupo/"
+ },
+ {
+  "method": "POST",
+  "path": "group/{}.xml",
+  "doc": "https://umovme.octacx.com/a/itens-e-relacionados-group-grupo/"
+ },
+ {
+  "method": "GET",
+  "path": "importLayout.xml",
+  "doc": "https://umovme.octacx.com/a/importação-e-exportação-de-arquivos-importlayout-modelo-de-importação/"
+ },
+ {
+  "method": "GET",
+  "path": "importLayout/entity/{}.xml",
+  "doc": "https://umovme.octacx.com/a/importação-e-exportação-de-arquivos-importlayout-modelo-de-importação/"
+ },
+ {
+  "method": "GET",
+  "path": "importLayout/{}.xml",
+  "doc": "https://umovme.octacx.com/a/importação-e-exportação-de-arquivos-importlayout-modelo-de-importação/"
+ },
+ {
+  "method": "POST",
+  "path": "importfiles.xml",
+  "doc": "https://umovme.octacx.com/a/importação-e-exportação-de-arquivos-importfiles-agendamento-de-importação-de-arquivos/"
+ },
+ {
+  "method": "GET",
+  "path": "item.xml",
+  "doc": "https://umovme.octacx.com/a/itens-e-relacionados-item-item/"
+ },
+ {
+  "method": "POST",
+  "path": "item.xml",
+  "doc": "https://umovme.octacx.com/a/itens-e-relacionados-item-item/"
+ },
+ {
+  "method": "GET",
+  "path": "item/alternativeIdentifier/{}.xml",
+  "doc": "https://umovme.octacx.com/a/itens-e-relacionados-item-item/"
+ },
+ {
+  "method": "POST",
+  "path": "item/alternativeIdentifier/{}.xml",
+  "doc": "https://umovme.octacx.com/a/itens-e-relacionados-item-item/"
+ },
+ {
+  "method": "GET",
+  "path": "item/{}.xml",
+  "doc": "https://umovme.octacx.com/a/itens-e-relacionados-item-item/"
+ },
+ {
+  "method": "POST",
+  "path": "item/{}.xml",
+  "doc": "https://umovme.octacx.com/a/itens-e-relacionados-item-item/"
+ },
+ {
+  "method": "GET",
+  "path": "itemCategory.xml",
+  "doc": "https://umovme.octacx.com/a/itens-e-relacionados-itemcategory-categoria-de-item/"
+ },
+ {
+  "method": "POST",
+  "path": "itemCategory.xml",
+  "doc": "https://umovme.octacx.com/a/itens-e-relacionados-itemcategory-categoria-de-item/"
+ },
+ {
+  "method": "GET",
+  "path": "itemCategory/alternativeIdentifier/{}.xml",
+  "doc": "https://umovme.octacx.com/a/itens-e-relacionados-itemcategory-categoria-de-item/"
+ },
+ {
+  "method": "GET",
+  "path": "itemCategory/{}.xml",
+  "doc": "https://umovme.octacx.com/a/itens-e-relacionados-itemcategory-categoria-de-item/"
+ },
+ {
+  "method": "POST",
+  "path": "itemCategory/{}.xml",
+  "doc": "https://umovme.octacx.com/a/itens-e-relacionados-itemcategory-categoria-de-item/"
+ },
+ {
+  "method": "GET",
+  "path": "itinerary.xml",
+  "doc": "https://umovme.octacx.com/a/rotas-e-relacionados-itinerary-rotas/"
+ },
+ {
+  "method": "POST",
+  "path": "itinerary.xml",
+  "doc": "https://umovme.octacx.com/a/rotas-e-relacionados-itinerary-rotas/"
+ },
+ {
+  "method": "GET",
+  "path": "itinerary/alternativeIdentifier/{}.xml",
+  "doc": "https://umovme.octacx.com/a/rotas-e-relacionados-itinerary-rotas/"
+ },
+ {
+  "method": "POST",
+  "path": "itinerary/alternativeIdentifier/{}.xml",
+  "doc": "https://umovme.octacx.com/a/rotas-e-relacionados-itinerary-rotas/"
+ },
+ {
+  "method": "GET",
+  "path": "itinerary/{}.xml",
+  "doc": "https://umovme.octacx.com/a/rotas-e-relacionados-itinerary-rotas/"
+ },
+ {
+  "method": "POST",
+  "path": "itinerary/{}.xml",
+  "doc": "https://umovme.octacx.com/a/rotas-e-relacionados-itinerary-rotas/"
+ },
+ {
+  "method": "GET",
+  "path": "itineraryActivity.xml",
+  "doc": "https://umovme.octacx.com/a/itinerary-activity-atividades-das-rotas/"
+ },
+ {
+  "method": "DELETE",
+  "path": "itineraryActivity/itinerary/{}/activity/{}.xml",
+  "doc": "https://umovme.octacx.com/a/itinerary-activity-atividades-das-rotas/"
+ },
+ {
+  "method": "DELETE",
+  "path": "itineraryActivity/{}.xml",
+  "doc": "https://umovme.octacx.com/a/itinerary-activity-atividades-das-rotas/"
+ },
+ {
+  "method": "GET",
+  "path": "itineraryActivity/{}.xml",
+  "doc": "https://umovme.octacx.com/a/itinerary-activity-atividades-das-rotas/"
+ },
+ {
+  "method": "GET",
+  "path": "itineraryAgent.xml",
+  "doc": "https://umovme.octacx.com/a/rotas-e-relacionados-itinerary-agent-agentes-das-rotas/"
+ },
+ {
+  "method": "DELETE",
+  "path": "itineraryAgent/itinerary/{}/agent/{}.xml",
+  "doc": "https://umovme.octacx.com/a/rotas-e-relacionados-itinerary-agent-agentes-das-rotas/"
+ },
+ {
+  "method": "DELETE",
+  "path": "itineraryAgent/{}.xml",
+  "doc": "https://umovme.octacx.com/a/rotas-e-relacionados-itinerary-agent-agentes-das-rotas/"
+ },
+ {
+  "method": "GET",
+  "path": "itineraryAgent/{}.xml",
+  "doc": "https://umovme.octacx.com/a/rotas-e-relacionados-itinerary-agent-agentes-das-rotas/"
+ },
+ {
+  "method": "GET",
+  "path": "itineraryServiceLocal.xml",
+  "doc": "https://umovme.octacx.com/a/rotas-e-relacionados-itinerary-servicelocal-locais-das-rotas/"
+ },
+ {
+  "method": "DELETE",
+  "path": "itineraryServiceLocal/itinerary/{}/serviceLocal/{}.xml",
+  "doc": "https://umovme.octacx.com/a/rotas-e-relacionados-itinerary-servicelocal-locais-das-rotas/"
+ },
+ {
+  "method": "DELETE",
+  "path": "itineraryServiceLocal/{}.xml",
+  "doc": "https://umovme.octacx.com/a/rotas-e-relacionados-itinerary-servicelocal-locais-das-rotas/"
+ },
+ {
+  "method": "GET",
+  "path": "itineraryServiceLocal/{}.xml",
+  "doc": "https://umovme.octacx.com/a/rotas-e-relacionados-itinerary-servicelocal-locais-das-rotas/"
+ },
+ {
+  "method": "GET",
+  "path": "local3Dimension.xml",
+  "doc": "https://umovme.octacx.com/a/local3dimension-grupo-de-local-de-atendimento/"
+ },
+ {
+  "method": "POST",
+  "path": "local3Dimension.xml",
+  "doc": "https://umovme.octacx.com/a/local3dimension-grupo-de-local-de-atendimento/"
+ },
+ {
+  "method": "GET",
+  "path": "local3Dimension/alternativeIdentifier/{}.xml",
+  "doc": "https://umovme.octacx.com/a/local3dimension-grupo-de-local-de-atendimento/"
+ },
+ {
+  "method": "POST",
+  "path": "local3Dimension/alternativeIdentifier/{}.xml",
+  "doc": "https://umovme.octacx.com/a/local3dimension-grupo-de-local-de-atendimento/"
+ },
+ {
+  "method": "GET",
+  "path": "local3Dimension/{}.xml",
+  "doc": "https://umovme.octacx.com/a/local3dimension-grupo-de-local-de-atendimento/"
+ },
+ {
+  "method": "POST",
+  "path": "local3Dimension/{}.xml",
+  "doc": "https://umovme.octacx.com/a/local3dimension-grupo-de-local-de-atendimento/"
+ },
+ {
+  "method": "GET",
+  "path": "logicalExpression.xml",
+  "doc": "https://umovme.octacx.com/a/logical-expressions-fórmulas-de-validação/"
+ },
+ {
+  "method": "GET",
+  "path": "logicalExpression/{}.xml",
+  "doc": "https://umovme.octacx.com/a/logical-expressions-fórmulas-de-validação/"
+ },
+ {
+  "method": "GET",
+  "path": "mathExpression.xml",
+  "doc": "https://umovme.octacx.com/a/math-expressions-fórmulas-de-valor/"
+ },
+ {
+  "method": "GET",
+  "path": "mathExpression/{}.xml",
+  "doc": "https://umovme.octacx.com/a/math-expressions-fórmulas-de-valor/"
+ },
+ {
+  "method": "POST",
+  "path": "message.xml",
+  "doc": "https://umovme.octacx.com/a/mensagens-e-notificações-mensagens/"
+ },
+ {
+  "method": "GET",
+  "path": "schedule.xml",
+  "doc": "https://umovme.octacx.com/a/tarefas-e-relacionados-schedule-tarefas/"
+ },
+ {
+  "method": "POST",
+  "path": "schedule.xml",
+  "doc": "https://umovme.octacx.com/a/tarefas-e-relacionados-schedule-tarefas/"
+ },
+ {
+  "method": "GET",
+  "path": "schedule/alternativeIdentifier/{}.xml",
+  "doc": "https://umovme.octacx.com/a/tarefas-e-relacionados-schedule-tarefas/"
+ },
+ {
+  "method": "POST",
+  "path": "schedule/alternativeIdentifier/{}.xml",
+  "doc": "https://umovme.octacx.com/a/tarefas-e-relacionados-schedule-tarefas/"
+ },
+ {
+  "method": "POST",
+  "path": "schedule/alternativeIdentifier/{}/activityHistory.xml",
+  "doc": "https://umovme.octacx.com/a/dados-coletados-no-mobile-activityhistory-histórico-de-execução-de-atividades/"
+ },
+ {
+  "method": "GET",
+  "path": "schedule/{}.xml",
+  "doc": "https://umovme.octacx.com/a/tarefas-e-relacionados-schedule-tarefas/"
+ },
+ {
+  "method": "POST",
+  "path": "schedule/{}.xml",
+  "doc": "https://umovme.octacx.com/a/tarefas-e-relacionados-schedule-tarefas/"
+ },
+ {
+  "method": "POST",
+  "path": "schedule/{}/activityHistory.xml",
+  "doc": "https://umovme.octacx.com/a/dados-coletados-no-mobile-activityhistory-histórico-de-execução-de-atividades/"
+ },
+ {
+  "method": "GET",
+  "path": "scheduleItem.xml",
+  "doc": "https://umovme.octacx.com/a/tarefas-e-relacionados-schedule-item-itens-das-tarefas/"
+ },
+ {
+  "method": "DELETE",
+  "path": "scheduleItem/schedule/{}/item/{}.xml",
+  "doc": "https://umovme.octacx.com/a/tarefas-e-relacionados-schedule-item-itens-das-tarefas/"
+ },
+ {
+  "method": "DELETE",
+  "path": "scheduleItem/{}.xml",
+  "doc": "https://umovme.octacx.com/a/tarefas-e-relacionados-schedule-item-itens-das-tarefas/"
+ },
+ {
+  "method": "GET",
+  "path": "scheduleItem/{}.xml",
+  "doc": "https://umovme.octacx.com/a/tarefas-e-relacionados-schedule-item-itens-das-tarefas/"
+ },
+ {
+  "method": "POST",
+  "path": "scheduleNotification.xml",
+  "doc": "https://umovme.octacx.com/a/mensagens-e-notificações-schedulenotification-notificação-push/"
+ },
+ {
+  "method": "POST",
+  "path": "scheduleRouting.xml",
+  "doc": "https://umovme.octacx.com/a/tarefas-e-relacionados-schedule-routing-roteirizador-de-tarefas/"
+ },
+ {
+  "method": "GET",
+  "path": "section.xml",
+  "doc": "https://umovme.octacx.com/a/section-seção/"
+ },
+ {
+  "method": "GET",
+  "path": "section/alternativeIdentifier/{}.xml",
+  "doc": "https://umovme.octacx.com/a/section-seção/"
+ },
+ {
+  "method": "GET",
+  "path": "section/{}.xml",
+  "doc": "https://umovme.octacx.com/a/section-seção/"
+ },
+ {
+  "method": "GET",
+  "path": "sectionField.xml",
+  "doc": "https://umovme.octacx.com/a/section-field-campo-da-seção/"
+ },
+ {
+  "method": "GET",
+  "path": "sectionField/alternativeIdentifier/{}.xml",
+  "doc": "https://umovme.octacx.com/a/section-field-campo-da-seção/"
+ },
+ {
+  "method": "GET",
+  "path": "sectionField/{}.xml",
+  "doc": "https://umovme.octacx.com/a/section-field-campo-da-seção/"
+ },
+ {
+  "method": "GET",
+  "path": "sectionItem.xml",
+  "doc": "https://umovme.octacx.com/a/itens-e-relacionados-sectionitem-item-de-seção/"
+ },
+ {
+  "method": "POST",
+  "path": "sectionItem.xml",
+  "doc": "https://umovme.octacx.com/a/itens-e-relacionados-sectionitem-item-de-seção/"
+ },
+ {
+  "method": "GET",
+  "path": "sectionItem/{}.xml",
+  "doc": "https://umovme.octacx.com/a/itens-e-relacionados-sectionitem-item-de-seção/"
+ },
+ {
+  "method": "POST",
+  "path": "sectionItem/{}.xml",
+  "doc": "https://umovme.octacx.com/a/itens-e-relacionados-sectionitem-item-de-seção/"
+ },
+ {
+  "method": "GET",
+  "path": "sectionSubGroup.xml",
+  "doc": "https://umovme.octacx.com/a/atividades-e-relacionados-section-subgroup-subgrupo-da-seção/"
+ },
+ {
+  "method": "POST",
+  "path": "sectionSubGroup.xml",
+  "doc": "https://umovme.octacx.com/a/atividades-e-relacionados-section-subgroup-subgrupo-da-seção/"
+ },
+ {
+  "method": "GET",
+  "path": "sectionSubGroup/{}.xml",
+  "doc": "https://umovme.octacx.com/a/atividades-e-relacionados-section-subgroup-subgrupo-da-seção/"
+ },
+ {
+  "method": "DELETE",
+  "path": "sectionSubGroup/{}/{}.xml",
+  "doc": "https://umovme.octacx.com/a/atividades-e-relacionados-section-subgroup-subgrupo-da-seção/"
+ },
+ {
+  "method": "POST",
+  "path": "sectionSubGroup/{}/{}.xml",
+  "doc": "https://umovme.octacx.com/a/atividades-e-relacionados-section-subgroup-subgrupo-da-seção/"
+ },
+ {
+  "method": "GET",
+  "path": "serviceLocal.xml",
+  "doc": "https://umovme.octacx.com/a/locais-e-relacionados-servicelocal-local-de-atendimento/"
+ },
+ {
+  "method": "POST",
+  "path": "serviceLocal.xml",
+  "doc": "https://umovme.octacx.com/a/locais-e-relacionados-servicelocal-local-de-atendimento/"
+ },
+ {
+  "method": "GET",
+  "path": "serviceLocal/alternativeIdentifier/{}.xml",
+  "doc": "https://umovme.octacx.com/a/locais-e-relacionados-servicelocal-local-de-atendimento/"
+ },
+ {
+  "method": "POST",
+  "path": "serviceLocal/alternativeIdentifier/{}.xml",
+  "doc": "https://umovme.octacx.com/a/locais-e-relacionados-servicelocal-local-de-atendimento/"
+ },
+ {
+  "method": "GET",
+  "path": "serviceLocal/{}.xml",
+  "doc": "https://umovme.octacx.com/a/locais-e-relacionados-servicelocal-local-de-atendimento/"
+ },
+ {
+  "method": "POST",
+  "path": "serviceLocal/{}.xml",
+  "doc": "https://umovme.octacx.com/a/locais-e-relacionados-servicelocal-local-de-atendimento/"
+ },
+ {
+  "method": "GET",
+  "path": "serviceLocalActivity.xml",
+  "doc": "https://umovme.octacx.com/a/servicelocal-activity-atividades-dos-locais/"
+ },
+ {
+  "method": "DELETE",
+  "path": "serviceLocalActivity/{}.xml",
+  "doc": "https://umovme.octacx.com/a/servicelocal-activity-atividades-dos-locais/"
+ },
+ {
+  "method": "GET",
+  "path": "serviceLocalClassification.xml",
+  "doc": "https://umovme.octacx.com/a/servicelocalclassification-classificação-de-local-de-atendimento/"
+ },
+ {
+  "method": "POST",
+  "path": "serviceLocalClassification.xml",
+  "doc": "https://umovme.octacx.com/a/servicelocalclassification-classificação-de-local-de-atendimento/"
+ },
+ {
+  "method": "GET",
+  "path": "serviceLocalClassification/alternativeIdentifier/{}.xml",
+  "doc": "https://umovme.octacx.com/a/servicelocalclassification-classificação-de-local-de-atendimento/"
+ },
+ {
+  "method": "POST",
+  "path": "serviceLocalClassification/alternativeIdentifier/{}.xml",
+  "doc": "https://umovme.octacx.com/a/servicelocalclassification-classificação-de-local-de-atendimento/"
+ },
+ {
+  "method": "GET",
+  "path": "serviceLocalClassification/{}.xml",
+  "doc": "https://umovme.octacx.com/a/servicelocalclassification-classificação-de-local-de-atendimento/"
+ },
+ {
+  "method": "POST",
+  "path": "serviceLocalClassification/{}.xml",
+  "doc": "https://umovme.octacx.com/a/servicelocalclassification-classificação-de-local-de-atendimento/"
+ },
+ {
+  "method": "GET",
+  "path": "serviceLocalType.xml",
+  "doc": "https://umovme.octacx.com/a/locais-e-relacionados-servicelocaltype-tipo-de-local-de-atendimento/"
+ },
+ {
+  "method": "POST",
+  "path": "serviceLocalType.xml",
+  "doc": "https://umovme.octacx.com/a/locais-e-relacionados-servicelocaltype-tipo-de-local-de-atendimento/"
+ },
+ {
+  "method": "GET",
+  "path": "serviceLocalType/alternativeIdentifier/{}.xml",
+  "doc": "https://umovme.octacx.com/a/locais-e-relacionados-servicelocaltype-tipo-de-local-de-atendimento/"
+ },
+ {
+  "method": "POST",
+  "path": "serviceLocalType/alternativeIdentifier/{}.xml",
+  "doc": "https://umovme.octacx.com/a/locais-e-relacionados-servicelocaltype-tipo-de-local-de-atendimento/"
+ },
+ {
+  "method": "GET",
+  "path": "serviceLocalType/{}.xml",
+  "doc": "https://umovme.octacx.com/a/locais-e-relacionados-servicelocaltype-tipo-de-local-de-atendimento/"
+ },
+ {
+  "method": "POST",
+  "path": "serviceLocalType/{}.xml",
+  "doc": "https://umovme.octacx.com/a/locais-e-relacionados-servicelocaltype-tipo-de-local-de-atendimento/"
+ },
+ {
+  "method": "POST",
+  "path": "smsRequest.xml",
+  "doc": "https://umovme.octacx.com/a/pessoas-e-relacionados-smsrequest-envio-de-sms/"
+ },
+ {
+  "method": "GET",
+  "path": "subGroup.xml",
+  "doc": "https://umovme.octacx.com/a/itens-e-relacionados-subgroup-subgrupo/"
+ },
+ {
+  "method": "POST",
+  "path": "subGroup.xml",
+  "doc": "https://umovme.octacx.com/a/itens-e-relacionados-subgroup-subgrupo/"
+ },
+ {
+  "method": "GET",
+  "path": "subGroup/alternativeIdentifier/{}.xml",
+  "doc": "https://umovme.octacx.com/a/itens-e-relacionados-subgroup-subgrupo/"
+ },
+ {
+  "method": "GET",
+  "path": "subGroup/{}.xml",
+  "doc": "https://umovme.octacx.com/a/itens-e-relacionados-subgroup-subgrupo/"
+ },
+ {
+  "method": "POST",
+  "path": "subGroup/{}.xml",
+  "doc": "https://umovme.octacx.com/a/itens-e-relacionados-subgroup-subgrupo/"
+ },
+ {
+  "method": "GET",
+  "path": "team.xml",
+  "doc": "https://umovme.octacx.com/a/pessoas-e-relacionados-team-equipe/"
+ },
+ {
+  "method": "POST",
+  "path": "team.xml",
+  "doc": "https://umovme.octacx.com/a/pessoas-e-relacionados-team-equipe/"
+ },
+ {
+  "method": "GET",
+  "path": "team/{}.xml",
+  "doc": "https://umovme.octacx.com/a/pessoas-e-relacionados-team-equipe/"
+ },
+ {
+  "method": "POST",
+  "path": "team/{}.xml",
+  "doc": "https://umovme.octacx.com/a/pessoas-e-relacionados-team-equipe/"
+ },
+ {
+  "method": "POST",
+  "path": "team/{}/agent.xml",
+  "doc": "https://umovme.octacx.com/a/pessoas-e-relacionados-team-equipe/"
+ },
+ {
+  "method": "DELETE",
+  "path": "team/{}/agent/{}.xml",
+  "doc": "https://umovme.octacx.com/a/pessoas-e-relacionados-team-equipe/"
+ },
+ {
+  "method": "GET",
+  "path": "team/{}/agent/{}.xml",
+  "doc": "https://umovme.octacx.com/a/pessoas-e-relacionados-team-equipe/"
+ },
+ {
+  "method": "GET",
+  "path": "teamType.xml",
+  "doc": "https://umovme.octacx.com/a/teamtype-tipo-de-equipe/"
+ },
+ {
+  "method": "POST",
+  "path": "teamType.xml",
+  "doc": "https://umovme.octacx.com/a/teamtype-tipo-de-equipe/"
+ },
+ {
+  "method": "GET",
+  "path": "teamType/{}.xml",
+  "doc": "https://umovme.octacx.com/a/teamtype-tipo-de-equipe/"
+ },
+ {
+  "method": "POST",
+  "path": "teamType/{}.xml",
+  "doc": "https://umovme.octacx.com/a/teamtype-tipo-de-equipe/"
+ },
+ {
+  "method": "POST",
+  "path": "token.xml",
+  "doc": "https://umovme.octacx.com/a/primeiros-passos-com-a-integração-via-api/"
+ },
+ {
+  "method": "GET",
+  "path": "{}/{}/customField.xml",
+  "doc": "https://umovme.octacx.com/a/custom-field-custom-field-value-campo-customizável-valor-campo-customizável/"
+ },
+ {
+  "method": "GET",
+  "path": "{}/{}/customField/alternativeIdentifier/{}.xml",
+  "doc": "https://umovme.octacx.com/a/custom-field-custom-field-value-campo-customizável-valor-campo-customizável/"
+ },
+ {
+  "method": "POST",
+  "path": "{}/{}/customField/alternativeIdentifier/{}.xml",
+  "doc": "https://umovme.octacx.com/a/custom-field-custom-field-value-campo-customizável-valor-campo-customizável/"
+ },
+ {
+  "method": "GET",
+  "path": "{}/{}/customField/{}.xml",
+  "doc": "https://umovme.octacx.com/a/custom-field-custom-field-value-campo-customizável-valor-campo-customizável/"
+ },
+ {
+  "method": "POST",
+  "path": "{}/{}/customField/{}.xml",
+  "doc": "https://umovme.octacx.com/a/custom-field-custom-field-value-campo-customizável-valor-campo-customizável/"
+ }
+]

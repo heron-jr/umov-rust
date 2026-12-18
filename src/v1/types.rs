@@ -1094,6 +1094,22 @@ pub struct SectionSubGroupCreate {
     pub section: RelationRef,
 }
 
+impl SectionSubGroupCreate {
+    pub fn new(sub_group: impl Into<RelationRef>, section: impl Into<RelationRef>) -> Self {
+        Self { sub_group: sub_group.into(), section: section.into() }
+    }
+}
+
+/// Atualização do vínculo subgrupo × seção (`POST sectionSubGroup/{subGrupo}/{secao}.xml`).
+/// Só os `Some` são enviados.
+#[skip_serializing_none]
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SectionSubGroupUpdate {
+    pub sub_group: Option<RelationRef>,
+    pub section: Option<RelationRef>,
+}
+
 #[skip_serializing_none]
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize)]
 pub struct Weekdays {

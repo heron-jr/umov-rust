@@ -5,6 +5,7 @@ use serde_json::{Map, Value};
 
 use super::ActivityHistories;
 use crate::v1::envelope::{parse_detail_response, parse_write_response};
+use crate::v1::resource::Document;
 use crate::v1::types::{ActivityHistory, ApprovalStatus, ExportStatusUpdate};
 use crate::v1::xml::serialize_entity;
 use crate::{EntityRef, Error, RelationRef, Result};
@@ -38,6 +39,17 @@ impl ActivityHistories {
     pub async fn hierarchical(&self, id: i64) -> Result<ActivityHistory> {
         let xml = self.transport.get(&format!("activityHistoryHierarchical/{id}.xml"), &Vec::new()).await?;
         parse_detail_response(&xml, "activityHistory")
+    }
+
+    /// Um item do histórico (`activityHistoryItem`): seção, item, campo e o valor coletado.
+    /// A doc não detalha o formato — devolve a árvore do elemento `<activityHistoryItem>`.
+    ///
+    /// # Errors
+    ///
+    /// Os [erros comuns](crate::Error#erros-comuns) das chamadas à API v1.
+    pub async fn item(&self, id: i64) -> Result<Document> {
+        let xml = self.transport.get(&format!("activityHistoryItem/{id}.xml"), &Vec::new()).await?;
+        parse_detail_response(&xml, "activityHistoryItem")
     }
 
     /// Cria um histórico para a tarefa (ela precisa estar pendente de envio ou em campo;

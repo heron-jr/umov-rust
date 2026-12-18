@@ -207,10 +207,10 @@ async fn cancelar_tarefa_envia_situacao_70_por_alt_id() {
 }
 
 #[tokio::test]
-async fn custom_fields_grava_no_path_do_registro() {
+async fn custom_fields_grava_em_lote_no_path_do_registro() {
     let server = MockServer::start().await;
     Mock::given(method("POST"))
-        .and(path(format!("/{KEY}/agent/alternativeIdentifier/TEC-1/customField.xml")))
+        .and(path(format!("/{KEY}/batch/agent/alternativeIdentifier/TEC-1/customFields.xml")))
         .and(body_string_contains("%3Cregioes%3E0%7C1%3C%2Fregioes%3E"))
         .respond_with(xml("<result><resourceId>1</resourceId></result>"))
         .expect(1)
@@ -221,6 +221,45 @@ async fn custom_fields_grava_no_path_do_registro() {
         .set_values(&CustomFieldValues::new().with("regioes", ["0", "1"]))
         .await
         .unwrap();
+}
+
+#[tokio::test]
+async fn custom_field_avulso_vai_no_path_do_campo() {
+    let server = MockServer::start().await;
+    Mock::given(method("POST"))
+        .and(path(format!("/{KEY}/agent/7/customField/alternativeIdentifier/regioes.xml")))
+        .and(body_string_contains("data=%3CcustomField%3E%3Cvalue%3E0%7C1%3C%2Fvalue%3E%3C%2FcustomField%3E"))
+        .respond_with(xml("<result><resourceId>1</resourceId></result>"))
+        .expect(1)
+        .mount(&server)
+        .await;
+    client(&server)
+        .custom_fields(umov::v1::resources::CustomFieldOwner::Agent, 7)
+        .set_value("regioes", ["0", "1"])
+        .await
+        .unwrap();
+}
+
+#[tokio::test]
+async fn section_sub_group_avulso_cria_e_atualiza_pelo_par() {
+    let server = MockServer::start().await;
+    Mock::given(method("POST"))
+        .and(path(format!("/{KEY}/sectionSubGroup.xml")))
+        .and(body_string_contains("data=%3CsectionSubGroup%3E%3CsubGroup%3E%3Cid%3E1%3C%2Fid%3E"))
+        .respond_with(xml("<result><resourceId>55</resourceId></result>"))
+        .expect(1)
+        .mount(&server)
+        .await;
+    Mock::given(method("POST"))
+        .and(path(format!("/{KEY}/sectionSubGroup/SG%201/SEC-1.xml")))
+        .respond_with(xml("<result><resourceAlternativeId>x</resourceAlternativeId></result>"))
+        .expect(1)
+        .mount(&server)
+        .await;
+    let links = client(&server).section_sub_groups();
+    assert_eq!(links.create(&SectionSubGroupCreate::new(1, "SEC-1")).await.unwrap(), 55);
+    let update = SectionSubGroupUpdate { section: Some(RelationRef::alt("SEC-2")), ..Default::default() };
+    links.update_by_pair("SG 1", "SEC-1", &update).await.unwrap();
 }
 
 #[tokio::test]
