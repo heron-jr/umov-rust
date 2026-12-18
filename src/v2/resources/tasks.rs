@@ -96,7 +96,7 @@ impl From<&str> for V2TaskRecurrence {
     }
 }
 
-/// `Create Task` — POST /tasks, PUT|PATCH /tasks/{ref}.
+/// `Create Task` — POST|PUT /tasks, PUT|PATCH /tasks/{ref}.
 #[skip_serializing_none]
 #[derive(Debug, Clone, Default, PartialEq, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -569,6 +569,16 @@ impl Tasks {
     /// Os [erros comuns](crate::Error#erros-comuns) das chamadas à API 2.0.
     pub async fn create(&self, body: &V2Task) -> Result<V2Result> {
         self.0.create(body).await
+    }
+
+    /// PUT `/tasks` sem ref — upsert: cria a tarefa ou atualiza a existente, resolvendo a
+    /// identificação pelo corpo (o `alternative_identifier`), no ambiente do `AppId`.
+    ///
+    /// # Errors
+    ///
+    /// Os [erros comuns](crate::Error#erros-comuns) das chamadas à API 2.0.
+    pub async fn upsert(&self, body: &V2Task) -> Result<V2Result> {
+        self.0.t.put(self.0.path, body).await
     }
 
     /// # Errors

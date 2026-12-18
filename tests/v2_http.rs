@@ -2,7 +2,7 @@
 
 use std::time::Duration;
 
-use umov::v2::{V2Agent, V2AgentType};
+use umov::v2::{V2Agent, V2AgentType, V2Task};
 use umov::{ApiErrorKind, Error, UmovClient, UmovV2Client};
 use wiremock::matchers::{body_json, header, method, path};
 use wiremock::{Mock, MockServer, ResponseTemplate};
@@ -122,6 +122,22 @@ async fn post_nao_e_retentado_em_504_mas_patch_e() {
 
     client.agent_types().patch(1, &V2AgentType::default()).await.unwrap_err();
     assert_eq!(server.received_requests().await.unwrap().len(), 1 + 4);
+}
+
+#[tokio::test]
+async fn upsert_de_tarefa_e_put_na_colecao_com_o_alt_id_no_corpo() {
+    let server = MockServer::start().await;
+    Mock::given(method("PUT"))
+        .and(path("/tasks"))
+        .and(body_json(serde_json::json!({ "alternativeIdentifier": "OS-1", "priority": 2 })))
+        .respond_with(ok_envelope(7))
+        .expect(1)
+        .mount(&server)
+        .await;
+
+    let body = V2Task { alternative_identifier: Some("OS-1".into()), priority: Some(2), ..Default::default() };
+    let res = v2(&server).tasks().upsert(&body).await.unwrap();
+    assert_eq!(res.id, Some(7));
 }
 
 #[tokio::test]
