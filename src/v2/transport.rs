@@ -14,7 +14,7 @@ use crate::{Error, Result};
 
 pub(crate) const DEFAULT_BASE_URL: &str = "https://api.umov.me/v2";
 
-/// Verbos da v2 (não existe GET).
+/// Verbos da API 2.0 (a especificação não tem nenhuma operação GET).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum V2Method {
     Post,

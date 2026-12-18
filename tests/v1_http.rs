@@ -329,3 +329,14 @@ fn senha_do_agente_nao_aparece_no_debug_na_v1() {
     assert!(!format!("{novo:?}").contains("s3nh@-v1"));
     assert_eq!(novo.password.expose(), "s3nh@-v1");
 }
+
+#[tokio::test]
+async fn set_value_recusa_registro_por_alt_id() {
+    // Validado na API real: `{dono}/alternativeIdentifier/{alt}/customField/{campo}.xml` não existe (404).
+    let server = MockServer::start().await;
+    Mock::given(wiremock::matchers::any()).respond_with(xml("<result/>")).expect(0).mount(&server).await;
+
+    let campos = client(&server).custom_fields(umov::v1::resources::CustomFieldOwner::ServiceLocal, "LOJA-1");
+    let err = campos.set_value("regiao", "sul").await.unwrap_err();
+    assert!(matches!(err, umov::Error::InvalidInput(_)), "{err}");
+}

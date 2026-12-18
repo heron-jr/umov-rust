@@ -7,7 +7,8 @@ use super::transport::TransportV2;
 use crate::http::HttpOptions;
 use crate::{Error, Result};
 
-/// Cliente da API 2.0 (JSON). Só escrita — leia pela v1.
+/// Cliente da API 2.0 (JSON): cobre todas as operações da API, que são de gravação
+/// (a uMov.me não oferece consultas na 2.0).
 ///
 /// Use avulso (`UmovV2Client::new(app_id, app_key)`) ou pelo cliente principal
 /// (`UmovClient::builder().v2(app_id, app_key)` → `umov.v2()?`). Barato de clonar.

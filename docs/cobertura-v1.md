@@ -12,11 +12,18 @@ SDK, e toda requisição que o SDK faz está na lista.
 Observações:
 
 - `ref` aceita id interno (`get(42)`) ou alternativeIdentifier (`get("OS-1")`). A tabela marca
-  "id ou altId" onde a doc documenta as duas formas; nos outros recursos o SDK também aceita altId
-  (convenção geral da API), mas a doc só mostra o id.
+  "id ou altId" onde a doc documenta as duas formas. Nos demais, a API real aceita altId mesmo
+  sem a doc mostrar (verificado em 2026-12-18 em 31 recursos), com duas exceções:
+  `mathExpression` e `logicalExpression` só aceitam id; por altId a API responde
+  `405 Method not allowed`, que o SDK devolve como `Error::Api`.
 - `GET agentActivity/{}.xml` e `GET serviceLocalActivity/{}.xml` (`get` desses vínculos) não estão
   nas páginas da doc, mas as respostas da própria API trazem esse link em cada entrada. Ficam
   liberados de forma explícita no teste.
+- **Custom fields** (validado na API real em 2026-12-18): o registro dono dos campos só pode ir
+  por **altId** no lote `set_values`. Listar, ler e `set_value` exigem o **id** do registro; as
+  mesmas rotas por altId respondem 404 (o `set_value` recusa o altId antes de chamar a API). A
+  antiga rota de gravação `POST {}/{}/customField.xml`, herdada do SDK TypeScript, responde
+  `405 Method Not Allowed`; o SDK usa o lote documentado.
 - O callback de tarefas (a uMov chamando a URL do cliente) não é uma rota da API; o SDK trata
   esse corpo em `umov::webhook`.
 
@@ -196,9 +203,9 @@ Observações:
 
 | Operação | SDK |
 |---|---|
-| `GET {}/{}/customField.xml` | `umov.custom_fields(dono, registro).list(&filtros)` / `list_page` / `stream` |
-| `GET {}/{}/customField/{}.xml`<br>`GET {}/{}/customField/alternativeIdentifier/{}.xml` | `umov.custom_fields(dono, registro).get(campo)` (id ou altId) |
-| `POST {}/{}/customField/{}.xml`<br>`POST {}/{}/customField/alternativeIdentifier/{}.xml` | `umov.custom_fields(dono, registro).set_value(campo, valor)` (id ou altId) |
+| `GET {}/{}/customField.xml` | `umov.custom_fields(dono, id_do_registro).list(&filtros)` / `list_page` / `stream` |
+| `GET {}/{}/customField/{}.xml`<br>`GET {}/{}/customField/alternativeIdentifier/{}.xml` | `umov.custom_fields(dono, id_do_registro).get(campo)` (campo por id ou altId) |
+| `POST {}/{}/customField/{}.xml`<br>`POST {}/{}/customField/alternativeIdentifier/{}.xml` | `umov.custom_fields(dono, id_do_registro).set_value(campo, valor)` (campo por id ou altId) |
 | `POST batch/{}/{}/customFields.xml`<br>`POST batch/{}/alternativeIdentifier/{}/customFields.xml` | `umov.custom_fields(dono, registro).set_values(&valores)` (registro por id ou altId) |
 
 ## Cadastros customizáveis e Mix

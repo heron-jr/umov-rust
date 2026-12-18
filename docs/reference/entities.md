@@ -1,5 +1,9 @@
 # Referência de recursos — @laivon/umov-sdk
 
+> **Histórico.** Esta é a referência do SDK TypeScript original (`@laivon/umov-sdk`), mantida para consulta durante a
+> conversão. A referência deste SDK Rust é a documentação gerada (`cargo doc --open`) e as tabelas de cobertura
+> operação por operação: [cobertura da v1](../cobertura-v1.md) e [cobertura da 2.0](../cobertura-v2.md).
+
 Todos os recursos vivem em `new UmovClient({ apiKey })`. Operações padrão (quando presentes):
 `list(filters?, {page?})` · `iterate(filters?, {hydrate?})` · `get(ref)` · `create(payload)` · `update(ref, partial)` · `upsertBatch(items, {chunked?})` · `delete(ref)`.
 

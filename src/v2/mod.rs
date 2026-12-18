@@ -1,5 +1,8 @@
-//! API 2.0 (JSON, headers `AppId`/`AppKey`) — **só escrita**: a v2 não tem GET.
-//! Leia pela v1 e escreva pela v2.
+//! API 2.0 (JSON, headers `AppId`/`AppKey`): todas as operações da especificação oficial.
+//!
+//! A API 2.0 só tem operações de gravação; a uMov.me não oferece consultas nela. Quem também
+//! tem a credencial da v1 consulta por lá (o mesmo registro tem o mesmo `id` nas duas APIs).
+//! A cobertura, operação por operação, está em `docs/cobertura-v2.md`.
 //!
 //! - `create` → POST · `put` → PUT (substituição total) · `patch` → PATCH (parcial) · `remove` → DELETE.
 //! - Vínculos (`/tasks/{ref}/activity/{ref}`…) exigem o MESMO tipo de referência dos dois lados.

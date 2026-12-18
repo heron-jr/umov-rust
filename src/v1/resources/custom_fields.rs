@@ -5,7 +5,7 @@ use serde_json::json;
 use super::EntityCustomFields;
 use crate::v1::types::{CustomFieldValue, CustomFieldValues};
 use crate::v1::xml::serialize_entity;
-use crate::{EntityRef, Result};
+use crate::{EntityRef, Error, Result};
 
 /// Entidades documentadas como portadoras de custom fields. `Other` cobre as que a doc
 /// (incompleta) não lista — valide contra o seu ambiente.
@@ -38,7 +38,8 @@ impl CustomFieldOwner {
 
 impl EntityCustomFields {
     /// Grava vários valores de custom fields do registro de uma vez
-    /// (`POST batch/{entidade}/{ref}/customFields.xml`; o registro pode ir por id ou altId).
+    /// (`POST batch/{entidade}/{ref}/customFields.xml`). É a única operação de custom fields
+    /// que aceita o registro por altId; validado contra a API real em 2026-12-18.
     ///
     /// ATENÇÃO: em campos multivalorados a API SUBSTITUI todos os valores existentes.
     ///
@@ -61,8 +62,15 @@ impl EntityCustomFields {
     ///
     /// # Errors
     ///
-    /// Os [erros comuns](crate::Error#erros-comuns) das chamadas à API v1.
+    /// - Os [erros comuns](crate::Error#erros-comuns) das chamadas à API v1.
+    /// - [`Error::InvalidInput`] se o registro foi informado por altId: a API só aceita o id
+    ///   dele nesta rota (use o id, ou [`set_values`](Self::set_values), que aceita altId).
     pub async fn set_value(&self, field: impl Into<EntityRef>, value: impl Into<CustomFieldValue>) -> Result<()> {
+        if matches!(self.parent, Some(EntityRef::AltId(_))) {
+            return Err(Error::InvalidInput(
+                "set_value exige o registro por id: a API não tem esta rota por altId (use o id, ou set_values)".into(),
+            ));
+        }
         let text = match value.into() {
             CustomFieldValue::Single(v) => v,
             CustomFieldValue::Multi(values) => values.join("|"),

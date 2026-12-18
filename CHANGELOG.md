@@ -8,6 +8,30 @@ sobem a versão principal (ou a secundária, enquanto estiver em `0.x`).
 
 ## [Não lançado]
 
+### Adicionado
+
+- **Cobertura completa das duas APIs, verificada por teste.** `tests/v1_coverage.rs` e
+  `tests/v2_coverage.rs` chamam cada método do SDK e conferem, nos dois sentidos, contra as 176
+  operações documentadas da v1 e as 303 da especificação da 2.0. Tabelas operação por operação em
+  `docs/cobertura-v1.md` e `docs/cobertura-v2.md`.
+- API 2.0: `tasks().upsert(&tarefa)` (`PUT /tasks`, rota nova da especificação).
+- API v1: `activity_histories().item(id)`, `section_sub_groups().create(...)` e
+  `.update_by_pair(...)`, e `custom_fields(...).set_value(campo, valor)` para gravar um campo só.
+
+### Corrigido
+
+- API v1: `custom_fields(...).set_values` usava `POST {dono}/{ref}/customField.xml`, rota herdada do
+  SDK TypeScript que a API responde com `405 Method Not Allowed`. Agora usa o lote documentado,
+  `POST batch/{dono}/{ref}/customFields.xml` (validado na API real).
+- API v1: `set_value` recusa o registro por altId (`Error::InvalidInput`), porque a API só aceita
+  o id dele nessa rota.
+
+### Alterado
+
+- Documentação reescrita como produto de integração: você escolhe v1, 2.0 ou as duas, conforme as
+  credenciais. A ausência de consulta na 2.0 é uma limitação da própria API (0 GET na
+  especificação; a API responde 405), não uma escolha do SDK.
+
 ## [0.1.0] - 2026-12-18
 
 Primeira versão: conversão para Rust do SDK TypeScript `@laivon/umov-sdk` 0.3.1.

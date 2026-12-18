@@ -1,7 +1,7 @@
 //! Tipos compartilhados da API 2.0.
 //!
-//! Os nomes mantêm o prefixo `V2` do SDK TypeScript: no uso típico (ler pela v1, escrever pela
-//! v2) os dois `Agent` convivem no mesmo arquivo, e o prefixo deixa claro qual é qual.
+//! Os nomes mantêm o prefixo `V2` do SDK TypeScript: quem usa as duas APIs tem os dois `Agent`
+//! no mesmo arquivo, e o prefixo deixa claro qual é qual.
 
 use std::collections::BTreeMap;
 

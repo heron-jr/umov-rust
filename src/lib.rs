@@ -1,10 +1,26 @@
 //! # umov — SDK Rust para a uMov.me
 //!
-//! Cliente tipado para as duas APIs da uMov.me:
+//! SDK de integração com a uMov.me. Cobre toda a funcionalidade das duas APIs, e você escolhe
+//! qual usar conforme as credenciais que tem: só a v1, só a 2.0 ou as duas no mesmo cliente.
 //!
-//! - **API v1 (CenterWeb, XML)** — leitura e escrita. O XML é 100% interno: você fala com structs.
-//! - **API 2.0 (JSON, headers `AppId`/`AppKey`)** — **só escrita** (não existe GET). O uso natural
-//!   é ler pela v1 e escrever pela v2.
+//! - **API v1 (CenterWeb, XML)**, com `apiKey`: consulta e gravação. O XML é interno ao SDK;
+//!   você trabalha com structs. Recursos ficam direto no cliente: `umov.agents()`.
+//! - **API 2.0 (JSON)**, com `AppId` + `AppKey`: gravação (POST, PUT, PATCH, DELETE). A uMov.me
+//!   não oferece consultas nesta API. Recursos ficam em [`UmovClient::v2`]: `umov.v2()?.agents()`.
+//!
+//! ```no_run
+//! # async fn configs(api_key: String, app_id: i64, app_key: String) -> umov::Result<()> {
+//! use umov::UmovClient;
+//!
+//! let so_v1 = UmovClient::new(api_key.clone())?;
+//! let so_v2 = UmovClient::builder().v2(app_id, app_key.clone()).build()?;
+//! let as_duas = UmovClient::builder().api_key(api_key).v2(app_id, app_key).build()?;
+//! # let _ = (so_v1, so_v2, as_duas);
+//! # Ok(())
+//! # }
+//! ```
+//!
+//! Exemplo com a v1:
 //!
 //! ```no_run
 //! use umov::prelude::*;

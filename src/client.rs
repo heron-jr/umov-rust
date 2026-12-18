@@ -180,7 +180,11 @@ impl UmovClient {
     }
 
     // ---------- Customizáveis ----------
-    /// Custom fields de um registro: `custom_fields(CustomFieldOwner::Agent, "TEC-042")`.
+    /// Custom fields de um registro: `custom_fields(CustomFieldOwner::Agent, 1544560)`.
+    ///
+    /// Na API v1, **listar, ler e gravar um campo (`set_value`) exigem o id do registro**; por
+    /// altId do registro só o lote [`set_values`](crate::v1::resources::EntityCustomFields::set_values)
+    /// existe (as outras rotas respondem 404). Validado contra a API real em 2026-12-18.
     pub fn custom_fields(&self, owner: CustomFieldOwner, r: impl Into<EntityRef>) -> EntityCustomFields {
         let r = r.into();
         let path = format!("{}/{}/customField", owner.as_str(), r.v1_path());

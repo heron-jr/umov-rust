@@ -1,8 +1,8 @@
 # API uMov.me 2.0 (JSON) — conhecimento consolidado
 
 Fonte: https://developers.umov.me/api/v2/ (texto) + spec OpenAPI 2.0 pública em
-`https://api.umov.me/v2/v2/api-docs` (cópia em [api-v2-openapi.json](api-v2-openapi.json), 302 operações, 82 schemas).
-Consolidado em 2026-10-29. Também lidos: API Routing, Autenticação integrada com terceiro, Importer v2 e Banco de Consulta (links externos do menu).
+`https://api.umov.me/v2/v2/api-docs` (cópia em [api-v2-openapi.json](api-v2-openapi.json), 303 operações).
+Consolidado em 2026-10-29; spec atualizada em 2026-12-18 (entrou `PUT /tasks`, upsert de tarefa). Também lidos: API Routing, Autenticação integrada com terceiro, Importer v2 e Banco de Consulta (links externos do menu).
 
 ## 1. Fatos que moldam o design
 
@@ -12,13 +12,24 @@ Consolidado em 2026-10-29. Também lidos: API Routing, Autenticação integrada 
 | Auth | token na **URL** | headers **`AppId`** + **`AppKey`** |
 | Formato | XML (`data=` form-encoded) | `Content-Type: application/json` |
 | Verbos | GET / POST (cria **e** atualiza) / DELETE | POST (cria) / **PUT** (total) / **PATCH** (parcial) / DELETE |
-| Leitura | sim (list paginado + get) | **NÃO EXISTE nenhum GET** — a v2 é só escrita |
+| Consulta | sim (list paginado + get) | **não oferecida** — nenhuma operação de leitura (ver abaixo) |
 | Endereçamento | `/{id}.xml` ou `/alternativeIdentifier/{altId}.xml` | `/{id}` ou `/alt-id/{altId}` |
 | Envelope resposta | `<result><resourceId/>…` | `ApiReturn { code, id, operationMessages[{key,value}] }` |
 | Erros | HTTP + `<errors>` texto | HTTP 400/401/404 + `operationMessages[].key` (chave estável, mensagem traduzida) |
 
-**Consequência central:** v1 e v2 são complementares, não concorrentes. Fluxo natural = **ler pela v1, escrever pela v2**
-(PATCH parcial real, DELETE físico, vínculos por sub-rota, recursos novos). Quem só tem apiKey continua 100% na v1.
+**Consequência para o SDK:** cada API é suportada por inteiro e de forma independente; quem integra escolhe v1, 2.0 ou
+as duas, conforme as credenciais que tem. O que muda entre elas é o que a própria uMov.me oferece:
+
+- **Só v1** (`apiKey`): consulta e gravação de tudo o que a v1 expõe.
+- **Só 2.0** (`AppId`/`AppKey`): gravação completa (POST, PUT, PATCH parcial real, DELETE físico, vínculos por sub-rota e
+  recursos que a v1 não tem), mas **sem consulta**, porque a API 2.0 não tem operações de leitura.
+- **As duas**: consulta pela v1 e gravação por qualquer uma; o mesmo registro tem o mesmo `id` nos dois lados.
+
+**Verificação da ausência de leitura (2026-12-18):** a spec viva tem 303 operações (100 POST, 42 PUT, 77 PATCH,
+84 DELETE) e **0 GET**; todas respondem só o envelope `ApiReturn` (nenhuma devolve dados do recurso); não há rota de
+busca via POST; e a API real responde `405 Request method 'GET' not supported` em `GET /agents/{id}`, `/agents`,
+`/agentType`, `/tasks` e `/locals`. A documentação em texto descreve todos os recursos como "criar, atualizar e
+complementar".
 
 ## 2. Autenticação
 
@@ -74,7 +85,7 @@ Comportamentos que a spec **não** documenta e que o SDK já trata ou avisa:
 | `tasks.transfer` devolve `operationMessages: [{ key: '1' }]` (quantidade transferida) | `V2Result.messages` cru |
 | Atividades **inativas** em vínculos → `404 resource_not_found` (não `400`) | — |
 | `id` do envelope é numérico em todos os creates testados (agentType, local, team, task, itinerary, geocoordinate, entry…) | `V2Result.id: number` |
-| Escrita v2 é visível imediatamente na leitura v1 (`get` por altId) — mesmo `id` nos dois lados | base do padrão "escreve v2 / lê v1" |
+| Escrita v2 é visível imediatamente na leitura v1 (`get` por altId) — mesmo `id` nos dois lados | quem usa as duas APIs pode gravar pela 2.0 e consultar pela v1 sem esperar |
 
 ## 5. Inventário de recursos (path → operações)
 
@@ -106,7 +117,7 @@ Legenda: C=POST cria · U=PUT total · P=PATCH parcial · D=DELETE · `{ref}` = 
 - `/localTypes` C · `{ref}` P D. `/localGroups/{id}` D. `/localClassifications/{id}` D.
 
 ### Tarefas
-- `/tasks` C (**também `/task`**, mesmo contrato) · `{ref}` U P · `{ref}/activity/{ref}` C D P · `{ref}/item/{ref}` C U D P ·
+- `/tasks` C (**também `/task`**, mesmo contrato) · `PUT /tasks` (upsert pelo `id`/`alternativeIdentifier` do corpo) · `{ref}` U P · `{ref}/activity/{ref}` C D P · `{ref}/item/{ref}` C U D P ·
   `/history` C (`AddHistoryCommand { taskAlternativeIdentifier, activityAlternativeIdentifier, fields:[{fieldAlternativeIdentifier,value}] }`) ·
   `/prioritize` PATCH (array `[{ id, priority, initialDate, initialHour, finalDate, finalHour }]`) ·
   `/recede` C (`{id}|{ids}|{alternativeIdentifier}|{alternativeIdentifiers}`; 40→30, 30→20, 70→30) ·
@@ -129,14 +140,15 @@ Legenda: C=POST cria · U=PUT total · P=PATCH parcial · D=DELETE · `{ref}` = 
   `typeField`: ALPHANUMERIC, CUSTOM_ENTITY_LIST, DATE, GEOCOORDINATE, MULTIMEDIA, MULTIVALUED, NUMERIC, PAYMENT_RECIEVER (sic), TIME; `subtypeField` para MULTIMEDIA (MULTIMIDIA_*) e listas (SIMPLE_LIST/MULTIPLE_LIST). `description`, `size`, `typeField` obrigatórios.
 - `/tags` C · `{ref}` P (`entity` obrigatório: AGENT, CUSTOM_ENTITY, ITEM, LOCAL_ACTIVITY, LOCAL_ITEM, SERVICE_LOCAL, TASK, TASK_ITEM).
 
-### Plataforma / admin (fora do escopo do SDK por ora)
+### Plataforma / admin
 - `/media` C (**multipart/form-data**: file, description, type) · `/media/tags` C.
 - `/systemParameters` P · `/appearances` P (white label) · `/feature-toggle/*` · `/password-policies`.
 
 ## 6. Routing API (serviço separado)
 
 Base `https://routingmachine.umov.me`, `Authorization: Bearer`. `POST /route` (síncrono), `POST /routeAsync` + `GET /routeAsync/{identifier}`,
-`POST /directions`, `POST /routePlan`, `POST /task/distribution`. Spec em `routingmachine.umov.me/v2/api-docs`. Não coberto pelo SDK.
+`POST /directions`, `POST /routePlan`, `POST /task/distribution`. Spec em `routingmachine.umov.me/v2/api-docs`.
+É outro produto (outro host e outro token), fora das APIs v1 e 2.0; ainda não tem suporte no SDK.
 
 ## 7. Autenticação integrada com terceiro (não é consumo de API)
 
